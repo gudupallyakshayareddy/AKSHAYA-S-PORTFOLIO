@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>3D Rupee Toss Game</title>
+    <style>
+        body{
+            margin: 0;
+            background: linear-gradient(to top, rgb(16, 6, 194), rgb(239, 76, 136));
+            text-align: center;
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+            font-size: 28px;
+            height: 100vh;
+            font-weight: bold;
+        }
+
+        .container{
+            margin-top: 80px;
+        }
+
+        .coin-wrapper{
+            perspective: 1200px;
+            display: inline-block;
+        }
+
+        .coin{
+            width: 150px;
+            height: 150px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 2.5s ease-in-out;
+        }
+
+        .side{
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            backface-visibility: hidden;
+            overflow: hidden;
+        }
+
+        .side img{
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .back{
+            transform: rotateY(180deg);
+        }
+
+        button{
+            border-radius: 10px;
+            height: 35px;
+            width: 90px;
+            background-color: lightgreen;
+            transition: all 0.3s ease;
+            margin: 5px;
+            font-weight: bold;
+        }
+
+        button:hover{
+            transform: translate(5px,5px);
+            box-shadow: 2px 2px 4px gray;
+            background-color: skyblue;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Toss Game</h1>
+
+    <div class="coin-wrapper">
+        <div class="coin" id="coin">
+            <div class="side front">
+                <img src="rupee.jpg">
+            </div>
+            <div class="side back">
+                <img src="rupee.jpg">
+            </div>
+        </div>
+    </div>
+
+    <br><br>
+
+    <button onclick="toss('Heads')">Heads</button>
+    <button onclick="toss('Tails')">Tails</button>
+
+    <p id="result"></p>
+
+</div>
+
+<script>
+
+const coin = document.getElementById("coin");
+const result = document.getElementById("result");
+
+function toss(userChoice){
+
+    let random = Math.random() < 0.5 ? "Heads" : "Tails";
+
+    // realistic spin
+    let rotate = Math.floor(Math.random() * 3600) + (random === "Heads" ? 0 : 180);
+
+    coin.style.transform = "rotateY(" + rotate + "deg)";
+
+    setTimeout(function(){
+
+        if(userChoice === random){
+            result.textContent = "Result: " + random + " - You Won 🎉";
+        }
+        else{
+            result.textContent = "Result: " + random + " - You Lost 😢";
+        }
+
+    },2500);
+}
+
+</script>
+
+</body>
+</html>

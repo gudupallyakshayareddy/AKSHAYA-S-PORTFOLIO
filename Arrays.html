@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+    <body>
+    <script>
+        let numbers=[10,2,30,40,50];
+        console.log(numbers[2]);
+        numbers.pop(2);
+        console.log(numbers);
+        numbers.forEach(function(num){
+            console.log(num);
+        });
+  //arrow function
+  numbers.forEach((num)=>{
+    console.log(num);
+  });
+  //displayin with index
+  numbers.forEach(function(num,index){
+    console.log(index +":" + num);
+  });
+  let name="Safiya";
+  function print()
+  {
+    console.log("hello"+name);
+  }
+  print(name);
+  const message=function(){
+    console.log("welcome");
+  }
+  message();
+  printname=()=>{
+  console.log("hello dear");
+  }
+  printname();
+        </script>
+</body>
+</html>

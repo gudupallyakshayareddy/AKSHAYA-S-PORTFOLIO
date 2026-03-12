@@ -1,0 +1,21 @@
+h2{
+    font-size: 32px;
+}
+p,li{
+    font-size: 30px;
+}
+.body-background{
+    background-image: url(galaxy.jpg);
+    background-size: cover;
+    background-position: center;
+    margin: 0;
+    font-family: Roboto;
+    color:aqua;
+}
+.nav-bar{
+    background-color: rgb(188, 186, 189);
+    width:fit-content;
+    padding: 25px;
+    border-radius: 30px;
+    color:rgb(230, 31, 31);
+}
